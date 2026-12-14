@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Zimní příprava U17 a U19</title>
+<meta name="claude:search" content="Týdenní tréninkový plán zimní přípravy pro fotbalový dorost. Hráč si v telefonu otevře den, odškrtává cviky a označí den jako splněný. Barevné karty dnů a nákresy sprintů.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--fg:#16201b;--mut:#5d6a63;--hi:#c62f2f;--lo:#10791c;--off:#6f756f;--blue:#1f6fcf;--line:#dde3df}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101512;--card:#1a211d;--fg:#eef3f0;--mut:#a3b0a8;--hi:#ff7a7a;--lo:#5fd06c;--off:#a8aea8;--blue:#6fb0ff;--line:#2c3631;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101512;--card:#1a211d;--fg:#eef3f0;--mut:#a3b0a8;--hi:#ff7a7a;--lo:#5fd06c;--off:#a8aea8;--blue:#6fb0ff;--line:#2c3631;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+h1{margin:0;font-size:24px}p{margin:0}.mut{color:var(--mut);font-size:14px}
+progress{width:100%;height:12px;accent-color:var(--lo)}
+details{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px}
+summary{padding:14px;cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:18px}summary em{font-style:normal;font-weight:700;font-size:13px;color:var(--c)}
+summary span{grid-column:1/-1;color:var(--mut);font-size:14px}
+.body{padding:0 14px 14px}
+label{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-width:0}
+input{width:26px;height:26px;flex:none;accent-color:var(--lo);margin:0}
+label small{display:block;color:var(--mut)}
+input:checked+div{opacity:.55;text-decoration:line-through}
+button{font:inherit;border-radius:10px;cursor:pointer;padding:14px}
+.done{width:100%;margin-top:12px;font-weight:700;font-size:18px;background:none;color:var(--fg);border:2px solid var(--c)}
+.done[aria-pressed="true"]{background:var(--lo);border-color:var(--lo);color:var(--card)}
+.reset{background:none;border:1px solid var(--line);color:var(--mut)}
+svg{width:100%;height:auto;margin-bottom:8px}svg text{fill:var(--fg);font-size:12px}
+a{color:var(--blue)}ul{margin:0;padding-left:20px;font-size:14px}
+</style>
+</head><body>
+<main>
+<h1>Zimní příprava U17 a U19</h1>
+<p class="mut">1. týden: adaptace a technika</p>
+<p id="count" aria-live="polite"></p>
+<progress id="bar" max="5" value="0" aria-label="Splněné povinné dny"></progress>
+<div id="days" style="display:contents"></div>
+<ul>
+<li>Před tréninkem 10–12 minut rozcvičení a videa k blokům.</li>
+<li>Technika je důležitější než rychlost a počet opakování.</li>
+<li>Sprinty jen na rovném a neklouzavém povrchu.</li>
+<li>Když tě něco bolí nebo ti není dobře, uber nebo vynech.</li>
+</ul>
+<p class="mut">Odškrtnutí se ukládá jen v tomto telefonu a prohlížeči.</p>
+<button class="reset" id="reset">Vymazat všechna odškrtnutí</button>
+</main>
+<script>
+const DAYS=[
+['po','Pondělí','HIGH','hi','Starty, sprinty a síla doma',['Wall drill (march + switch)|2× 5 / strana','Falling start, 10 m|3×, pauza 90–120 s','2-point start, 20 m|2×, pauza 2 min','Split squat ISO + opakování|2× (20 s + 5 opak.) / noha','Single-leg hip hinge / airplane s oporou|2× 8 / noha','Push-up + shoulder tap|2× 8–12','Prone Y-T-W raise|2× 6 každá pozice','Side plank with hip lift|2× 8 / strana','Single-leg calf raise|2× 12 / noha']],
+['ut','Úterý','LOW','lo','Běh, horní polovina těla, mobilita',['Lehký běh nebo kolo|20 min, konverzační tempo','Cviky na vršek těla (core, ruce)|3–4 cviky podle výběru','Mobilita|']],
+['st','Středa','HIGH','hi','Brzdění, změny směru, posilovna',['Snap down → stick|2× 4, kontrola dopadu','Rozběh 10 m a zastavení na 3–4 kroky|2×, pauza 60–90 s','Změna směru 45° / 90°|2× / strana, pauza 90–120 s','Goblet squat|2× 6–8, asi 4 opakování v rezervě','Rumunský mrtvý tah s jednoručkami|2× 8, pomalé spouštění','Bench press s jednoručkami|2× 8–10','Lat pulldown (stahování kladky)|2× 8–10','Copenhagen plank, krátká páka|2× 20 s / strana','Výpony ve stoje|2× 10–12']],
+['ct','Čtvrtek','LOW','lo','Regenerace s míčem',['Lehká mobilita a aktivace|10–15 min','Ball mastery, vedení míče, přihrávky|15–25 min, v klidu','Chůze nebo lehké kolo (volitelné)|10–20 min']],
+['pa','Pátek','HIGH','hi','Maximální rychlost, výskoky, míč',['Ankling|2× 15 m','A-skip|2× 15 m','Skok z místa do dálky / výskok|2× 3, naplno','Build-up 30 m|2×, plynulé zrychlení','Letmý sprint 10 m|2×, rozběh 20–25 m, pauza 3–4 min','Práce s míčem, přihrávky, zakončení|15–20 min, podle potřeby']],
+['so','Sobota','NEPOVINNÉ','lo','Lehký běh nebo kolo',['Lehký běh nebo kolo|25 min, konverzační tempo','Při únavě chůze nebo volno|20–30 min']],
+['ne','Neděle','VOLNO','off','Odpočíváš',[]]];
+const EXTRA={
+st:`<svg viewBox="0 0 340 190" role="img" aria-label="Rozběh a zastavení, změna směru o 45 a 90 stupňů"><g fill="none" stroke="var(--blue)" stroke-width="4"><path d="M10 30H220M210 22l10 8-10 8"/><path d="M70 170V130l40-40M96 90h14v14"/><path d="M220 170V120h60M270 110l10 10-10 10"/></g><path d="M228 30H320M322 16v28" stroke="var(--hi)" stroke-width="4" stroke-dasharray="9 5" fill="none"/><text x="115" y="52" text-anchor="middle">rozběh 10 m</text><text x="275" y="56" text-anchor="middle">zastav na 3–4 kroky</text><text x="70" y="188" text-anchor="middle">45°</text><text x="220" y="188" text-anchor="middle">90°</text></svg>`,
+pa:`<svg viewBox="0 0 340 120" role="img" aria-label="Build-up s plynulým zrychlením a letmý sprint"><text x="10" y="14">Build-up 30 m: plynule zrychluj</text><path d="M10 36L330 24V48Z" fill="var(--blue)"/><text x="10" y="74">Letmý sprint</text><path d="M10 90H245" stroke="var(--blue)" stroke-width="5" stroke-dasharray="11 7"/><path d="M250 90H330" stroke="var(--hi)" stroke-width="11"/><text x="125" y="113" text-anchor="middle">rozběh 20–25 m</text><text x="290" y="113" text-anchor="middle">10 m naplno</text></svg>`};
+const AFTER={st:'<p>Bez posilovny: <a href="https://f8academy.cz/module/120" target="_blank" rel="noopener">kruhový trénink</a></p>',ct:'<p class="mut">Když jsi unavený/á, dej si úplné volno.</p>',ne:'<p>Dnes žádný trénink.</p>'};
+const KEY='zima2026-t1';let s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const box=document.getElementById('days'),today=(new Date().getDay()+6)%7;
+function count(){const n=['po','ut','st','ct','pa'].filter(k=>s[k]).length;document.getElementById('bar').value=n;document.getElementById('count').textContent='Splněno '+n+' z 5 povinných dnů'}
+function render(open){box.innerHTML='';DAYS.forEach(([k,name,load,c,sub,ex],i)=>{
+const d=document.createElement('details');d.style.setProperty('--c',`var(--${c})`);d.open=open.includes(i);
+d.innerHTML=`<summary><b>${name}</b><em>${s[k]?'✓ SPLNĚNO':load}</em><span>${sub}</span></summary><div class="body">${EXTRA[k]||''}${ex.map((e,j)=>{const[a,b]=e.split('|');return `<label><input type="checkbox" id="${k}_${j}" ${s[k+'_'+j]?'checked':''}><div>${a}<small>${b}</small></div></label>`}).join('')}${AFTER[k]||''}${ex.length?`<button class="done" aria-pressed="${!!s[k]}">${s[k]?'✓ Den splněn':'Označit den jako splněný'}</button>`:''}</div>`;
+d.querySelectorAll('input').forEach(x=>x.onchange=()=>{s[x.id]=x.checked;save()});
+const btn=d.querySelector('.done');if(btn)btn.onclick=()=>{s[k]=!s[k];save();d.querySelector('em').textContent=s[k]?'✓ SPLNĚNO':load;btn.setAttribute('aria-pressed',s[k]);btn.textContent=s[k]?'✓ Den splněn':'Označit den jako splněný';count()};
+box.appendChild(d)});count()}
+render([today]);
+let armed=false;const r=document.getElementById('reset');
+r.onclick=()=>{if(!armed){armed=true;r.textContent='Opravdu vymazat? Klepni znovu';return}armed=false;s={};save();render([today]);r.textContent='Vymazat všechna odškrtnutí'};
+</script>
+</body></html>
