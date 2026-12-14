@@ -41,6 +41,10 @@ a{color:var(--blue)}ul{margin:0;padding-left:20px;font-size:14px}
 [data-theme="sulko"] main>h1,[data-theme="sulko"] main>p,[data-theme="sulko"] main>ul{color:#fff}
 [data-theme="sulko"] progress{accent-color:#fff}
 [data-theme="sulko"] .reset{background:var(--card)}
+.weeks{display:flex;gap:6px;overflow-x:auto}
+.weeks button{flex:1 0 140px;padding:10px;background:var(--card);color:var(--fg);border:1px solid var(--line);font-size:14px}
+.weeks button[aria-pressed="true"]{border:2px solid var(--blue);font-weight:700}
+.weeks button:disabled{opacity:.65;cursor:default}
 </style>
 </head><body>
 <main>
@@ -48,14 +52,11 @@ a{color:var(--blue)}ul{margin:0;padding-left:20px;font-size:14px}
 <button data-t="light">☀ Den</button><button data-t="dark">☾ Noc</button><button data-t="sulko">Sulko Zábřeh</button>
 </div>
 <h1>Zimní příprava U17 a U19</h1>
-<p class="mut">1. týden: adaptace a technika</p>
+<nav class="weeks" id="weeks" aria-label="Týdny přípravy"></nav>
+<p class="mut" id="subtitle"></p>
 <button class="help" id="help" aria-expanded="false" aria-controls="guide">Zobrazit návod</button>
 <section id="guide" hidden>
-<h2>Jak týden vypadá</h2>
-<p>3 náročnější (HIGH) dny, 2 lehké (LOW) dny, volitelná sobota a neděle volno.</p>
-<h2>Cíl týdne</h2>
-<p>První týden je o adaptaci a technice. Intenzita zatím není velká, tělo si teprve zvyká na zátěž. Cílem není tě uvařit nebo zranit, ale postavit základ, na kterém budeme v dalších týdnech stavět a postupně přidávat.</p>
-<p>U sprintů a změn směru je teď nejdůležitější technika, ne počet opakování nebo maximální rychlost. Proto se před tréninkem podívej na instruktážní videa ke každému bloku.</p>
+<div id="weekguide" style="display:contents"></div>
 <h2>Pravidla</h2>
 <p>Prosím pamatuj na pravidla z úvodního videa! Plán si přizpůsob sobě, a když tě něco bolí nebo se necítíš dobře, uber nebo vynech.</p>
 <p>Před každým tréninkem si dej 10–12 minut rozcvičení. Sprinty běhej jen na rovném a neklouzavém povrchu.</p>
@@ -72,7 +73,7 @@ a{color:var(--blue)}ul{margin:0;padding-left:20px;font-size:14px}
 <li>Když tě něco bolí nebo ti není dobře, uber nebo vynech.</li>
 </ul>
 <p class="mut">Odškrtnutí se ukládá jen v tomto telefonu a prohlížeči.</p>
-<button class="reset" id="reset">Vymazat všechna odškrtnutí</button>
+<button class="reset" id="reset">Vymazat odškrtnutí tohoto týdne</button>
 </main>
 <script>
 const DAYS=[
@@ -83,23 +84,52 @@ const DAYS=[
 ['pa','Pátek','HIGH','hi','Maximální rychlost, výskoky, míč',['Ankling|2× 15 m','A-skip|2× 15 m','Skok z místa do dálky / výskok|2× 3, naplno','Build-up 30 m|2×, plynulé zrychlení','Letmý sprint 10 m|2×, rozběh 20–25 m, pauza 3–4 min','Práce s míčem, přihrávky, zakončení|15–20 min, podle potřeby']],
 ['so','Sobota','NEPOVINNÉ','lo','Lehký běh nebo kolo',['Lehký běh nebo kolo|25 min, konverzační tempo','Při únavě chůze nebo volno|20–30 min']],
 ['ne','Neděle','VOLNO','off','Odpočíváš',[]]];
+const DAYS2=JSON.parse(JSON.stringify(DAYS));
+const change=(day,from,to)=>{const ex=DAYS2.find(d=>d[0]===day)[5],i=ex.findIndex(e=>e.startsWith(from+'|'));ex[i]=to};
+change('po','Falling start, 10 m','Falling start, 10 m|4×, pauza 90–120 s');
+change('po','2-point start, 20 m','2-point start, 20 m|3×, pauza 2 min');
+change('po','Split squat ISO + opakování','Split squat ISO + opakování|2× (25 s + 5 opak.) / noha');
+change('ut','Lehký běh nebo kolo','Lehký běh nebo kolo|25 min, konverzační tempo');
+change('ut','Cviky na vršek těla (core, ruce)','Cviky na vršek těla (core, ruce)|3–4 cviky podle výběru, sekce „síla“');
+change('ut','Mobilita','Mobilita|sekce prevence a péče o tělo');
+change('st','Rozběh 10 m a zastavení na 3–4 kroky','Rozběh 10 m a zastavení na 3–4 kroky|3×, pauza 60–90 s');
+change('st','Copenhagen plank, krátká páka','Copenhagen plank, krátká páka|2× 25 s / strana');
+change('pa','Letmý sprint 10 m','Letmý sprint 10 m|3×, rozběh 20–25 m, pauza 3–4 min');
+change('so','Lehký běh nebo kolo','Lehký běh nebo kolo|30 min, konverzační tempo');
+const sun=DAYS2.find(d=>d[0]==='ne');sun[4]='Volno a studium';sun[5]=['Studium na platformě|45 minut'];
+const link=(url,text)=>`<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+// Další týden = nová položka v tomto seznamu. from = pondělí, kdy se odemkne.
+const WEEKS=[
+{n:1,from:[2026,12,14],title:'adaptace a technika',days:DAYS,after:{st:'<p>Bez posilovny: '+link('https://f8academy.cz/module/120','kruhový trénink')+'</p>'},
+guide:`<h2>Jak týden vypadá</h2><p>3 náročnější (HIGH) dny, 2 lehké (LOW) dny, volitelná sobota a neděle volno.</p><h2>Cíl týdne</h2><p>První týden je o adaptaci a technice. Intenzita zatím není velká, tělo si teprve zvyká na zátěž. Cílem není tě uvařit nebo zranit, ale postavit základ, na kterém budeme v dalších týdnech stavět a postupně přidávat.</p><p>U sprintů a změn směru je teď nejdůležitější technika, ne počet opakování nebo maximální rychlost. Proto se před tréninkem podívej na instruktážní videa ke každému bloku.</p>`},
+{n:2,from:[2026,12,21],title:'postupné navýšení objemu',days:DAYS2,after:{st:'<p>Nemáš posilovnu? '+link('https://f8academy.cz/module/118','TABATA')+' (najdeš ji i v sekci „síla“)</p>'},
+guide:`<h2>Jak týden vypadá</h2><p>3 náročnější (HIGH) dny, 2 lehké (LOW) dny, v sobotu lehký výklus a neděle volno.</p><h2>Cíl týdne</h2><p>Druhý týden je o postupném navýšení objemu. Cviky zůstávají podobné, jen přibude pár opakování, sprintů a minut běhu. Tělo už ví, co ho čeká, tak mu dáme trochu víc práce. Pořád ale platí, že kvalita provedení je důležitější než to, kolik toho odmakáš.</p><p>U sprintů a změn směru je teď nejdůležitější technika, ne počet opakování nebo maximální rychlost. Proto se před tréninkem podívej na instruktážní videa ke každému bloku.</p><p>${link('https://drive.google.com/file/d/12U1fkcgFDKy_-GXWkXoz3TZZ1mGcKduQ/view?usp=sharing','Plán přípravy: Zimní příprava 2026')}</p>`}];
 const EXTRA={
 st:`<svg viewBox="0 0 340 190" role="img" aria-label="Rozběh a zastavení, změna směru o 45 a 90 stupňů"><g fill="none" stroke="var(--blue)" stroke-width="4"><path d="M10 30H220M210 22l10 8-10 8"/><path d="M70 170V130l40-40M96 90h14v14"/><path d="M220 170V120h60M270 110l10 10-10 10"/></g><path d="M228 30H320M322 16v28" stroke="var(--hi)" stroke-width="4" stroke-dasharray="9 5" fill="none"/><text x="115" y="52" text-anchor="middle">rozběh 10 m</text><text x="275" y="56" text-anchor="middle">zastav na 3–4 kroky</text><text x="70" y="188" text-anchor="middle">45°</text><text x="220" y="188" text-anchor="middle">90°</text></svg>`,
 pa:`<svg viewBox="0 0 340 120" role="img" aria-label="Build-up s plynulým zrychlením a letmý sprint"><text x="10" y="14">Build-up 30 m: plynule zrychluj</text><path d="M10 36L330 24V48Z" fill="var(--blue)"/><text x="10" y="74">Letmý sprint</text><path d="M10 90H245" stroke="var(--blue)" stroke-width="5" stroke-dasharray="11 7"/><path d="M250 90H330" stroke="var(--hi)" stroke-width="11"/><text x="125" y="113" text-anchor="middle">rozběh 20–25 m</text><text x="290" y="113" text-anchor="middle">10 m naplno</text></svg>`};
-const AFTER={st:'<p>Bez posilovny: <a href="https://f8academy.cz/module/120" target="_blank" rel="noopener">kruhový trénink</a></p>',ct:'<p class="mut">Když jsi unavený/á, dej si úplné volno.</p>',ne:'<p>Dnes žádný trénink.</p>'};
-const KEY='zima2026-t1';let s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const AFTER={ct:'<p class="mut">Když jsi unavený/á, dej si úplné volno.</p>'};
+const unlockDate=w=>new Date(w.from[0],w.from[1]-1,w.from[2]),unlocked=w=>new Date()>=unlockDate(w);
+let week=[...WEEKS].reverse().find(unlocked)||WEEKS[0],KEY,s;
+function load(){KEY='zima2026-t'+week.n;s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const box=document.getElementById('days'),today=(new Date().getDay()+6)%7;
 function count(){const n=['po','ut','st','ct','pa'].filter(k=>s[k]).length;document.getElementById('bar').value=n;document.getElementById('count').textContent='Splněno '+n+' z 5 povinných dnů'}
-function render(open){box.innerHTML='';DAYS.forEach(([k,name,load,c,sub,ex],i)=>{
+function render(open){box.innerHTML='';week.days.forEach(([k,name,load,c,sub,ex],i)=>{
 const d=document.createElement('details');d.style.setProperty('--c',`var(--${c})`);d.open=open.includes(i);
-d.innerHTML=`<summary><b>${name}</b><em>${s[k]?'✓ SPLNĚNO':load}</em><span>${sub}</span></summary><div class="body">${EXTRA[k]||''}${ex.map((e,j)=>{const[a,b]=e.split('|');return `<label><input type="checkbox" id="${k}_${j}" ${s[k+'_'+j]?'checked':''}><div>${a}<small>${b}</small></div></label>`}).join('')}${AFTER[k]||''}${ex.length?`<button class="done" aria-pressed="${!!s[k]}">${s[k]?'✓ Den splněn':'Označit den jako splněný'}</button>`:''}</div>`;
+d.innerHTML=`<summary><b>${name}</b><em>${s[k]?'✓ SPLNĚNO':load}</em><span>${sub}</span></summary><div class="body">${EXTRA[k]||''}${ex.map((e,j)=>{const[a,b]=e.split('|');return `<label><input type="checkbox" id="${k}_${j}" ${s[k+'_'+j]?'checked':''}><div>${a}<small>${b}</small></div></label>`}).join('')}${week.after[k]||AFTER[k]||''}${k!=='ne'&&ex.length?`<button class="done" aria-pressed="${!!s[k]}">${s[k]?'✓ Den splněn':'Označit den jako splněný'}</button>`:''}</div>`;
 d.querySelectorAll('input').forEach(x=>x.onchange=()=>{s[x.id]=x.checked;save()});
 const btn=d.querySelector('.done');if(btn)btn.onclick=()=>{s[k]=!s[k];save();d.querySelector('em').textContent=s[k]?'✓ SPLNĚNO':load;btn.setAttribute('aria-pressed',s[k]);btn.textContent=s[k]?'✓ Den splněn':'Označit den jako splněný';count()};
 box.appendChild(d)});count()}
-render([today]);
+function show(){load();
+const open=week===[...WEEKS].reverse().find(unlocked)?[today]:[];
+document.getElementById('subtitle').textContent=week.n+'. týden: '+week.title;
+document.getElementById('weekguide').innerHTML=week.guide;
+const nav=document.getElementById('weeks');nav.innerHTML='';
+WEEKS.forEach(w=>{const b=document.createElement('button'),ok=unlocked(w),d=unlockDate(w);b.textContent=ok?w.n+'. týden':'🔒 '+w.n+'. týden od '+d.getDate()+'. '+(d.getMonth()+1)+'.';b.disabled=!ok;b.setAttribute('aria-pressed',w===week);b.onclick=()=>{week=w;show()};nav.appendChild(b)});
+render(open)}
+show();
 let armed=false;const r=document.getElementById('reset');
-r.onclick=()=>{if(!armed){armed=true;r.textContent='Opravdu vymazat? Klepni znovu';return}armed=false;s={};save();render([today]);r.textContent='Vymazat všechna odškrtnutí'};
+r.onclick=()=>{if(!armed){armed=true;r.textContent='Opravdu vymazat? Klepni znovu';return}armed=false;s={};save();render([today]);r.textContent='Vymazat odškrtnutí tohoto týdne'};
 const h=document.getElementById('help'),g=document.getElementById('guide');
 h.onclick=()=>{g.hidden=!g.hidden;h.setAttribute('aria-expanded',!g.hidden);h.textContent=g.hidden?'Zobrazit návod':'Skrýt návod'};
 const root=document.documentElement,TK='zima2026-vzhled',tb=document.querySelectorAll('.themes button');
