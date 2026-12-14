@@ -34,9 +34,19 @@ a{color:var(--blue)}ul{margin:0;padding-left:20px;font-size:14px}
 [hidden]{display:none!important}
 .help{background:var(--card);color:var(--blue);border:2px solid var(--blue);font-weight:700}
 #guide{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}h2{margin:6px 0 0;font-size:16px}
+.themes{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:6px}
+.themes button{padding:10px 6px;background:var(--card);color:var(--fg);border:1px solid var(--line);font-size:14px}
+.themes button[aria-pressed="true"]{border:2px solid var(--blue);font-weight:700}
+:root[data-theme="sulko"]{--bg:#0b4ea2;--card:#fff;--fg:#0c2344;--mut:#47597a;--hi:#c62f2f;--lo:#10791c;--off:#636b7a;--blue:#0b4ea2;--line:#c5d6ee;color-scheme:light}
+[data-theme="sulko"] main>h1,[data-theme="sulko"] main>p,[data-theme="sulko"] main>ul{color:#fff}
+[data-theme="sulko"] progress{accent-color:#fff}
+[data-theme="sulko"] .reset{background:var(--card)}
 </style>
 </head><body>
 <main>
+<div class="themes" role="group" aria-label="Vzhled stránky">
+<button data-t="light">☀ Den</button><button data-t="dark">☾ Noc</button><button data-t="sulko">Sulko Zábřeh</button>
+</div>
 <h1>Zimní příprava U17 a U19</h1>
 <p class="mut">1. týden: adaptace a technika</p>
 <button class="help" id="help" aria-expanded="false" aria-controls="guide">Zobrazit návod</button>
@@ -92,5 +102,10 @@ let armed=false;const r=document.getElementById('reset');
 r.onclick=()=>{if(!armed){armed=true;r.textContent='Opravdu vymazat? Klepni znovu';return}armed=false;s={};save();render([today]);r.textContent='Vymazat všechna odškrtnutí'};
 const h=document.getElementById('help'),g=document.getElementById('guide');
 h.onclick=()=>{g.hidden=!g.hidden;h.setAttribute('aria-expanded',!g.hidden);h.textContent=g.hidden?'Zobrazit návod':'Skrýt návod'};
+const root=document.documentElement,TK='zima2026-vzhled',tb=document.querySelectorAll('.themes button');
+function theme(t){root.dataset.theme=t;tb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))}
+let saved;try{saved=localStorage.getItem(TK)}catch(e){}
+theme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.forEach(b=>b.onclick=()=>{theme(b.dataset.t);try{localStorage.setItem(TK,b.dataset.t)}catch(e){}});
 </script>
 </body></html>
