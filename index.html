@@ -31,11 +31,27 @@ button{font:inherit;border-radius:10px;cursor:pointer;padding:14px}
 .reset{background:none;border:1px solid var(--line);color:var(--mut)}
 svg{width:100%;height:auto;margin-bottom:8px}svg text{fill:var(--fg);font-size:12px}
 a{color:var(--blue)}ul{margin:0;padding-left:20px;font-size:14px}
+[hidden]{display:none!important}
+.help{background:var(--card);color:var(--blue);border:2px solid var(--blue);font-weight:700}
+#guide{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}h2{margin:6px 0 0;font-size:16px}
 </style>
 </head><body>
 <main>
 <h1>Zimní příprava U17 a U19</h1>
 <p class="mut">1. týden: adaptace a technika</p>
+<button class="help" id="help" aria-expanded="false" aria-controls="guide">Zobrazit návod</button>
+<section id="guide" hidden>
+<h2>Jak týden vypadá</h2>
+<p>3 náročnější (HIGH) dny, 2 lehké (LOW) dny, volitelná sobota a neděle volno.</p>
+<h2>Cíl týdne</h2>
+<p>První týden je o adaptaci a technice. Intenzita zatím není velká, tělo si teprve zvyká na zátěž. Cílem není tě uvařit nebo zranit, ale postavit základ, na kterém budeme v dalších týdnech stavět a postupně přidávat.</p>
+<p>U sprintů a změn směru je teď nejdůležitější technika, ne počet opakování nebo maximální rychlost. Proto se před tréninkem podívej na instruktážní videa ke každému bloku.</p>
+<h2>Pravidla</h2>
+<p>Prosím pamatuj na pravidla z úvodního videa! Plán si přizpůsob sobě, a když tě něco bolí nebo se necítíš dobře, uber nebo vynech.</p>
+<p>Před každým tréninkem si dej 10–12 minut rozcvičení. Sprinty běhej jen na rovném a neklouzavém povrchu.</p>
+<h2>Jak používat stránku</h2>
+<p>Klepni na den, odškrtávej hotové cviky a po tréninku klepni na „Označit den jako splněný“.</p>
+</section>
 <p id="count" aria-live="polite"></p>
 <progress id="bar" max="5" value="0" aria-label="Splněné povinné dny"></progress>
 <div id="days" style="display:contents"></div>
@@ -74,5 +90,7 @@ box.appendChild(d)});count()}
 render([today]);
 let armed=false;const r=document.getElementById('reset');
 r.onclick=()=>{if(!armed){armed=true;r.textContent='Opravdu vymazat? Klepni znovu';return}armed=false;s={};save();render([today]);r.textContent='Vymazat všechna odškrtnutí'};
+const h=document.getElementById('help'),g=document.getElementById('guide');
+h.onclick=()=>{g.hidden=!g.hidden;h.setAttribute('aria-expanded',!g.hidden);h.textContent=g.hidden?'Zobrazit návod':'Skrýt návod'};
 </script>
 </body></html>
