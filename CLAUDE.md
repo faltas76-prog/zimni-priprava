@@ -48,4 +48,4 @@ Copy the previous week's days, patch them with the new values and append an entr
 - Players already have saved progress. Do not rename the storage keys, and do not reorder, insert or remove exercises in a published week: ticks are stored by position and would move to a different exercise.
 - The five mandatory days (`po`–`pa`) are hardcoded in `count()` and in the `max="5"` of the progress bar. Saturday is optional and Sunday has no "done" button.
 - There are three themes: light, dark and `sulko` (the club SK Sulko Zábřeh). Dark colors are defined twice, in the `prefers-color-scheme` media query and in `[data-theme="dark"]`; change both. Use the CSS variables for new elements and check them in all three themes.
-- `README.md` describes only week 1, while the page also contains week 2.
+- `README.md` has a section for each week, including a table of changes against the previous week. Update it together with `WEEKS`.
