@@ -2,6 +2,32 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Prohibited without the user's explicit approval
+
+Before any of these, say in Czech exactly what will be deleted, overwritten or published, and wait for a yes. Approval covers only that one action.
+
+**Files and content**
+
+- NEVER delete, move or rename files or folders.
+- NEVER remove existing weeks, days, exercises, texts, links or page features, even if they look unused or outdated. If a requested change requires removing something, say so first.
+- NEVER replace a whole file when a targeted edit is enough.
+- NEVER overwrite a file before reading its current content.
+- NEVER change anything outside this folder.
+
+**Git and GitHub**
+
+- NEVER commit or push. A push to `main` immediately changes the live page for players.
+- NEVER discard uncommitted work: no `git reset --hard`, `git checkout -- <file>`, `git restore`, `git clean` or `git stash drop`.
+- NEVER rewrite history or delete branches: no `git push --force`, `git commit --amend`, `git rebase` or `git branch -D`.
+- NEVER change the repository settings, its visibility or GitHub Pages.
+
+**Player data and privacy**
+
+- NEVER make a change that loses players' saved ticks (see Constraints).
+- NEVER put passwords, API keys, e-mail addresses or players' personal data in the repository. It is public.
+
+After every change, list what was added, changed and removed.
+
 ## Language
 
 - Communicate with the user in Czech.
