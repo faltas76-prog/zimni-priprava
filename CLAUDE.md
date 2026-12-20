@@ -1,0 +1,51 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Language
+
+- Communicate with the user in Czech.
+- All text shown on the page and in `README.md` is Czech, addressed informally to the player ("ty"). This file stays in English.
+
+## What this is
+
+A mobile checklist web page for the winter football preparation of U17 and U19 players. A player opens a day, ticks off exercises and marks the day as done. The training content comes from F8 Academy (https://f8academy.cz/sekce/90); do not invent or alter exercises, sets or rest times without the user's plan.
+
+Repository: https://github.com/faltas76-prog/zimni-priprava (branch `main`)
+Live page (GitHub Pages): https://faltas76-prog.github.io/zimni-priprava/
+
+## Running
+
+Everything is in `index.html`: CSS, markup and vanilla JS, with no dependencies, build step, linter or tests. Open the file in a browser to run it, and check changes at phone width.
+
+## Architecture of `index.html`
+
+**Data.** A day is the array `[key, name, loadLabel, colorVar, subtitle, exercises]`:
+
+- `key` is one of `po ut st ct pa so ne`, always in Monday-to-Sunday order (today's card is opened by index).
+- `colorVar` is `hi`, `lo` or `off`, matching a CSS variable.
+- Each exercise is the string `'name|details'`.
+
+`DAYS` is week 1. `DAYS2` is a deep copy of it, patched with `change(day, exerciseName, newString)`.
+
+**Weeks.** `WEEKS` drives the page. Each entry has `n`, `from`, `title`, `days`, `after` (HTML appended to a day, by day key) and `guide` (HTML for the help section). `from` is the unlock Monday as `[year, month, day]` with a 1-based month. Weeks unlock by the device clock, and the newest unlocked week is shown by default.
+
+**Rendering.** `show()` loads the state of the selected week and redraws the week buttons, guide and days; `render(open)` builds the day cards. `EXTRA` (SVG diagrams) and `AFTER` (fallback notes) are keyed by day and apply to every week.
+
+**State.** Only in `localStorage`: `zima2026-t<n>` holds one week's ticks (`po_0` for an exercise, `po` for a completed day), and `zima2026-vzhled` holds the theme.
+
+## Adding a week
+
+Copy the previous week's days, patch them with the new values and append an entry to `WEEKS`. Things to watch:
+
+- `change()` is hardcoded to `DAYS2`, so week 3 needs its own copy and a generalized helper.
+- `change()` matches the full exercise name before `|`. If nothing matches, the change is lost silently, so check every patched value on the page.
+- The diagrams in `EXTRA` contain distances and step counts that are the same for all weeks. If a new week changes those drills, the diagrams must become week-specific.
+- To preview a locked week, temporarily set its `from` to a past date, then restore it.
+
+## Constraints
+
+- Players already have saved progress. Do not rename the storage keys, and do not reorder, insert or remove exercises in a published week: ticks are stored by position and would move to a different exercise.
+- The five mandatory days (`po`–`pa`) are hardcoded in `count()` and in the `max="5"` of the progress bar. Saturday is optional and Sunday has no "done" button.
+- There are three themes: light, dark and `sulko` (the club SK Sulko Zábřeh). Dark colors are defined twice, in the `prefers-color-scheme` media query and in `[data-theme="dark"]`; change both. Use the CSS variables for new elements and check them in all three themes.
+- `README.md` describes only week 1, while the page also contains week 2.
