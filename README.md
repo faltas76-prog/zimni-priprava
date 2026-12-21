@@ -37,6 +37,43 @@ Co se mění proti 1. týdnu:
 
 Bez posilovny: [TABATA](https://f8academy.cz/module/118) (najdeš ji i v sekci „síla“)
 
+## 3. týden (od 28. 12.): třetí série a reakce
+
+Co je tento týden nového:
+
+- U většiny silových cviků přibývá třetí série.
+- Ve středu poprvé zařazujeme reaktivní cvik s parťákem.
+- Letmý sprint se v pátek prodlužuje z 10 na 15 m.
+- V posilovně jdeme o něco těžší (asi 3 opakování v rezervě místo 4).
+
+Pořád ale platí, že kvalita provedení je důležitější než to, kolik toho odmakáš. Když třetí série nejde technicky dobře, klidně zůstaň u dvou. Před tréninkem se podívej na instruktážní videa, hlavně na nové video k reaktivnímu cviku.
+
+Co se mění proti 2. týdnu:
+
+| Den | Cvik | 2. týden | 3. týden |
+| --- | --- | --- | --- |
+| Pondělí | Split squat ISO + opakování | 2× (25 s + 5 opak.) / noha | 3× (30 s + 5 opak.) / noha |
+| Pondělí | Single-leg hip hinge / airplane s oporou | 2× 8 / noha | 3× 8 / noha |
+| Pondělí | Push-up + shoulder tap | 2× 8–12 | 3× 8–12 |
+| Pondělí | Prone Y-T-W raise | 2× 6 každá pozice | 3× 6 každá pozice |
+| Pondělí | Side plank with hip lift | 2× 8 / strana | 3× 8 / strana |
+| Pondělí | Single-leg calf raise | 2× 12 / noha | 3× 12 / noha |
+| Úterý | Lehký běh nebo kolo | 25 min | 25–30 min |
+| Středa | Plánovaná změna směru 45° / 90° | 2× / strana | 3× / strana |
+| Středa | 🆕 Reaktivní cvik: zrcadlo s parťákem / reakce na signál | – | 2× 15–20 s |
+| Středa | Goblet squat | 2× 6–8, asi 4 opakování v rezervě | 3× 6–8, asi 3 opakování v rezervě |
+| Středa | Rumunský mrtvý tah s jednoručkami | 2× 8 | 3× 8 |
+| Středa | Bench press s jednoručkami | 2× 8–10 | 3× 8–10 |
+| Středa | Lat pulldown (stahování kladky) | 2× 8–10 | 3× 8–10 |
+| Středa | Copenhagen plank, krátká páka | 2× 25 s / strana | 2× 30 s / strana |
+| Čtvrtek | Ball mastery, vedení míče, přihrávky | v klidu | v klidu, podle své pozice |
+| Pátek | Pogo jumps | – | 3× 15 |
+| Pátek | Skok z místa do dálky / výskok | 2× 3 | 3× 3 |
+| Pátek | Letmý sprint | 10 m, 3× | 15 m, 3× |
+| Sobota | Lehký běh nebo kolo (volitelné) | 30 min | 30–35 min |
+
+Bez posilovny: [domácí trénink na střed těla](https://youtu.be/XWjzKMwccf8) (najdeš ho i v sekci „síla“)
+
 ## Pravidla
 
 Prosím pamatuj na pravidla z úvodního videa!

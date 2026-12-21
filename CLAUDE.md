@@ -52,22 +52,22 @@ Everything is in `index.html`: CSS, markup and vanilla JS, with no dependencies,
 - `colorVar` is `hi`, `lo` or `off`, matching a CSS variable.
 - Each exercise is the string `'name|details'`.
 
-`DAYS` is week 1. `DAYS2` is a deep copy of it, patched with `change(day, exerciseName, newString)`.
+`DAYS` is week 1. `DAYS2` is a deep copy of it, patched with `change(day, exerciseName, newString)`. `DAYS3` (week 3) is written out in full.
 
-**Weeks.** `WEEKS` drives the page. Each entry has `n`, `from`, `title`, `days`, `after` (HTML appended to a day, by day key) and `guide` (HTML for the help section). `from` is the unlock Monday as `[year, month, day]` with a 1-based month. Weeks unlock by the device clock, and the newest unlocked week is shown by default.
+**Weeks.** `WEEKS` drives the page. Each entry has `n`, `from`, `title`, `days`, `after` (HTML appended to a day, by day key), optional `extra` (a week-specific diagram that replaces `EXTRA` for that day) and `guide` (HTML for the help section). `from` is the unlock Monday as `[year, month, day]` with a 1-based month. Weeks unlock by the device clock, and the newest unlocked week is shown by default.
 
-**Rendering.** `show()` loads the state of the selected week and redraws the week buttons, guide and days; `render(open)` builds the day cards. `EXTRA` (SVG diagrams) and `AFTER` (fallback notes) are keyed by day and apply to every week.
+**Rendering.** `show()` loads the state of the selected week and redraws the week buttons, guide and days; `render(open)` builds the day cards. `EXTRA` (SVG diagrams) and `AFTER` (fallback notes) are keyed by day and apply to every week unless the week's `extra` or `after` overrides them.
 
 **State.** Only in `localStorage`: `zima2026-t<n>` holds one week's ticks (`po_0` for an exercise, `po` for a completed day), and `zima2026-vzhled` holds the theme.
 
 ## Adding a week
 
-Copy the previous week's days, patch them with the new values and append an entry to `WEEKS`. Things to watch:
+Write the new week's days out in full, like `DAYS3`, and append an entry to `WEEKS`, unlocking on the following Monday. A new, unpublished week may have different exercises and order than the previous one. Things to watch:
 
-- `change()` is hardcoded to `DAYS2`, so week 3 needs its own copy and a generalized helper.
-- `change()` matches the full exercise name before `|`. If nothing matches, the change is lost silently, so check every patched value on the page.
-- The diagrams in `EXTRA` contain distances and step counts that are the same for all weeks. If a new week changes those drills, the diagrams must become week-specific.
-- To preview a locked week, temporarily set its `from` to a past date, then restore it.
+- Do not use `change()` for new weeks: it only patches `DAYS2`, and if the exercise name before `|` does not match, the change is lost silently.
+- If a week changes a drill shown in an `EXTRA` diagram (distances, step counts), give that week its own diagram in `extra`.
+- Links the user's plan mentions but does not give (for example the home training for players without a gym): write the text without a link and ask for the URL.
+- To preview a locked week, use a temporary copy outside the repository with its `from` set to a past date. Compare the data of the already published weeks before and after the edit; they must stay identical.
 
 ## Constraints
 
